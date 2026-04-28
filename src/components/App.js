@@ -1,20 +1,13 @@
-import React from "react";
-import "../styles/App.css";
+import React, { createContext, useState } from "react";
 
-import { AuthProvider } from "../context/AuthContext";
-import Auth from "./Auth";
+export const AuthContext = createContext();
 
-const App = () => {
+export const AuthProvider = ({ children }) => {
+  const [isAuth, setIsAuth] = useState(false);
+
   return (
-    <div>
-      {/* Do not remove the main div */}
-
-      <AuthProvider>
-        <Auth />
-      </AuthProvider>
-
-    </div>
+    <AuthContext.Provider value={{ isAuth, setIsAuth }}>
+      {children}
+    </AuthContext.Provider>
   );
 };
-
-export default App;
